@@ -1,0 +1,6 @@
+FROM condaforge/miniforge3:latest
+WORKDIR /app
+RUN mamba install -y -c conda-forge python=3.12 pdal python-pdal gdal rasterio shapely scipy numpy pillow requests && mamba clean -afy
+RUN pip install --no-cache-dir fastapi "uvicorn[standard]" pydantic boto3 reportlab pystac-client
+COPY app/ app/
+CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","8000"]
